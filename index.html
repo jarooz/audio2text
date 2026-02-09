@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio2Text Minutes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Audio2Text</p>
+          <h1>Turn recordings into transcripts and meeting minutes.</h1>
+          <p class="subtitle">
+            Upload an audio file and let open-source models generate a transcript and a concise summary.
+          </p>
+        </div>
+        <div class="card">
+          <div class="upload">
+            <input type="file" id="audioFile" accept="audio/*" />
+            <button id="processButton" class="primary" disabled>Generate transcript</button>
+            <p class="helper">Supports mp3, wav, m4a, ogg. Runs fully in your browser.</p>
+          </div>
+          <div class="status" id="status">Choose an audio file to begin.</div>
+          <div class="progress" id="progress"></div>
+        </div>
+      </header>
+
+      <section class="results">
+        <div class="panel">
+          <h2>Transcript</h2>
+          <textarea id="transcript" placeholder="Transcript will appear here..." readonly></textarea>
+        </div>
+        <div class="panel">
+          <h2>Meeting minutes</h2>
+          <textarea id="summary" placeholder="Summary and action items will appear here..." readonly></textarea>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Powered by open-source models via
+          <a href="https://github.com/xenova/transformers.js" target="_blank" rel="noreferrer">Transformers.js</a>.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
